@@ -3,7 +3,7 @@
  * Id: 2401661
  */
 
-#include "../interface/complex.h"
+#include "../src/interface/complex.h"
 #include <iostream>
 
 using namespace std;
@@ -17,7 +17,13 @@ int main() {
     cout << "Testing Constructors and Getters" << endl;
     if (a.getReal() != 4.0f || a.getImaginary() != 3.0f) {
         cout << "Expected: (4, 3)" << endl;
-        cout << "Actual: (" << a.getReal() << ", " << a.getImaginary() << ")" << endl;
+        cout 
+            << "Actual: (" 
+            << a.getReal() 
+            << ", " 
+            << a.getImaginary() 
+            << ")" 
+            << endl;
         allTestsPassed = false;
     }
 
@@ -77,7 +83,7 @@ int main() {
         cout << "Actual: No exception thrown" << endl;
         allTestsPassed = false;
     } catch(...) {
-        cout << "Exception throwed because zero devision";
+        cout << "Zero devision rejected successfully";
     }
 
     if (allTestsPassed) {

@@ -3,6 +3,8 @@
  * Id: 2401675
  */
 
+#pragma once
+
 class Complex {
 private:
     float real;

@@ -66,8 +66,8 @@ Complex Complex::multiply(const Complex& other) const {
  * A = a + bi
  * B = c + di
  * A / B = (a + bi) / (c + di)
- *       = ((a + bi)(c - di)) / ((c + di)(c - di))
- *       = ((ac + bd) + (bc - ad)i) / (c^2 + d^2)
+ *       = [(a + bi)(c - di)] / [(c + di)(c - di)]
+ *       = [(ac + bd) + (bc - ad)i] / (c^2 + d^2)
  *       = (ac + bd) / (c^2 + d^2) + [(bc - ad) / (c^2 + d^2)]i
  */
 Complex Complex::divide(const Complex& other) const {
@@ -89,11 +89,19 @@ Complex Complex::divide(const Complex& other) const {
 }
 
 void Complex::display() const {
-    cout << real;
-
-    if (imaginary >= 0.0f) {
-        cout << "+";
+    if (real != 0.0f) {
+        cout << real;
     }
 
-    cout << imaginary << "i";
+    if (imaginary != 0.0f) {
+        if (real != 0.0f && imaginary > 0.0f) {
+            cout << "+";
+        }
+
+        cout << imaginary << "i";
+    }
+
+    if (real == 0.0f && imaginary == 0.0f) {
+        cout << "0";
+    }
 }
