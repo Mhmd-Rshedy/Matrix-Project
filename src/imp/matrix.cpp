@@ -7,7 +7,6 @@
 
 #include "../interface/matrix.h"
 #include <iostream>
-#include <stdexcept>
 
 using namespace std;
 

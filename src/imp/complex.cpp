@@ -4,7 +4,6 @@
  */
 
 #include "../interface/complex.h"
-#include <stdexcept>
 #include <iostream>
 
 using namespace std;
