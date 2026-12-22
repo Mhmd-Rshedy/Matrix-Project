@@ -123,6 +123,42 @@ Matrix Matrix::multiply(const Matrix& other) const {
     return result;
 }
 
+Matrix Matrix::divide(const Matrix& other) const {
+    if (other.rows != other.columns) {
+        throw runtime_error("Second matrix must be square");
+    }
+
+    return multiply(other.inverse());
+}
+
+Matrix Matrix::power(int exponent) const {
+    if (rows != columns) {
+        throw runtime_error("Power requires a square matrix");
+    }
+
+    if (exponent <= 0) {
+        throw runtime_error("Power must be positive");
+    }
+
+    Matrix result(rows, columns);
+
+    for (int i = 0; i < rows; i++) {
+        for (int j = 0; j < columns; j++) {
+            if (i == j) {
+                result.elements[i][j] = Complex(1.0f, 0.0f);
+            } else {
+                result.elements[i][j] = Complex(0.0f, 0.0f);
+            }
+        }
+    }
+
+    for (int i = 0; i < exponent; i++) {
+        result = result.multiply(*this);
+    }
+
+    return result;
+}
+
 Matrix Matrix::transpose() const {
     Matrix result(columns, rows);
 
@@ -273,40 +309,4 @@ Matrix Matrix::inverse() const {
     }
 
     return result;
-}
-
-Matrix Matrix::power(int exponent) const {
-    if (rows != columns) {
-        throw runtime_error("Power requires a square matrix");
-    }
-
-    if (exponent <= 0) {
-        throw runtime_error("Power must be positive");
-    }
-
-    Matrix result(rows, columns);
-
-    for (int i = 0; i < rows; i++) {
-        for (int j = 0; j < columns; j++) {
-            if (i == j) {
-                result.elements[i][j] = Complex(1.0f, 0.0f);
-            } else {
-                result.elements[i][j] = Complex(0.0f, 0.0f);
-            }
-        }
-    }
-
-    for (int i = 0; i < exponent; i++) {
-        result = result.multiply(*this);
-    }
-
-    return result;
-}
-
-Matrix Matrix::divide(const Matrix& other) const {
-    if (other.rows != other.columns) {
-        throw runtime_error("Second matrix must be square");
-    }
-
-    return multiply(other.inverse());
 }

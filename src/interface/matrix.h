@@ -13,6 +13,7 @@ private:
     Complex elements[100][100];
 
 public:
+    // Abdelrahman Sameh Hassan 2400797
     Matrix(int r, int c);
 
     int getRows() const;
@@ -26,12 +27,14 @@ public:
     Matrix add(const Matrix& other) const;
     Matrix subtract(const Matrix& other) const;
     Matrix multiply(const Matrix& other) const;
-
+    Matrix divide(const Matrix& other) const;
+    Matrix power(int exponent) const;
+    
     Matrix transpose() const;
 
+    // Mostafa Mohamed Sayed Shaaban 2400790
     Complex determinant() const;
-    Matrix inverse() const;
 
-    Matrix power(int exponent) const;
-    Matrix divide(const Matrix& other) const;
+    // Nada Sherif Mahmoud 2400891
+    Matrix inverse() const;
 };
