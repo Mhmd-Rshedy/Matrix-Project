@@ -50,7 +50,6 @@ int main() {
     matrix.setElement(0, 1, Complex(3, 4));
     matrix.setElement(1, 0, Complex(5, 6));
     matrix.setElement(1, 1, Complex(7, 8));
-
     if (!checkElement(matrix, 0, 0, 1, 2))
         allTestsPassed = false;
     if (!checkElement(matrix, 0, 1, 3, 4))
@@ -63,17 +62,14 @@ int main() {
     cout << "\nTesting Addition" << endl;
     Matrix first(2, 2);
     Matrix second(2, 2);
-
     first.setElement(0, 0, Complex(1, 2));
     first.setElement(0, 1, Complex(3, 4));
     first.setElement(1, 0, Complex(5, 6));
     first.setElement(1, 1, Complex(7, 8));
-
     second.setElement(0, 0, Complex(2, 1));
     second.setElement(0, 1, Complex(4, 3));
     second.setElement(1, 0, Complex(6, 5));
     second.setElement(1, 1, Complex(8, 7));
-
     Matrix sum = first.add(second);
     if (!checkElement(sum, 0, 0, 3, 3))
         allTestsPassed = false;
@@ -98,17 +94,14 @@ int main() {
     cout << "\nTesting Multiplication" << endl;
     Matrix multiplicationFirst(2, 2);
     Matrix multiplicationSecond(2, 2);
-
     multiplicationFirst.setElement(0, 0, Complex(1, 0));
     multiplicationFirst.setElement(0, 1, Complex(2, 0));
     multiplicationFirst.setElement(1, 0, Complex(3, 0));
     multiplicationFirst.setElement(1, 1, Complex(4, 0));
-
     multiplicationSecond.setElement(0, 0, Complex(5, 0));
     multiplicationSecond.setElement(0, 1, Complex(6, 0));
     multiplicationSecond.setElement(1, 0, Complex(7, 0));
     multiplicationSecond.setElement(1, 1, Complex(8, 0));
-
     Matrix product = multiplicationFirst.multiply(multiplicationSecond);
     if (!checkElement(product, 0, 0, 19, 0))
         allTestsPassed = false;
@@ -124,7 +117,6 @@ int main() {
     Matrix complexSecond(1, 1);
     complexFirst.setElement(0, 0, Complex(1, 2));
     complexSecond.setElement(0, 0, Complex(3, 4));
-
     Matrix complexProduct = complexFirst.multiply(complexSecond);
     if (!checkElement(complexProduct, 0, 0, -5, 10))
         allTestsPassed = false;
@@ -137,7 +129,6 @@ int main() {
     transposeInput.setElement(1, 0, Complex(4, 0));
     transposeInput.setElement(1, 1, Complex(5, 0));
     transposeInput.setElement(1, 2, Complex(6, 0));
-
     Matrix transposed = transposeInput.transpose();
     if (!checkDimensions(transposed, 3, 2))
         allTestsPassed = false;
@@ -160,7 +151,6 @@ int main() {
     determinantInput.setElement(0, 1, Complex(7, 0));
     determinantInput.setElement(1, 0, Complex(2, 0));
     determinantInput.setElement(1, 1, Complex(6, 0));
-
     Complex determinant = determinantInput.determinant();
     if (
         fabs(determinant.getReal() - 10.0f) > 0.001f ||
@@ -177,7 +167,6 @@ int main() {
     singularMatrix.setElement(0, 1, Complex(2, 0));
     singularMatrix.setElement(1, 0, Complex(2, 0));
     singularMatrix.setElement(1, 1, Complex(4, 0));
-
     Complex singularDeterminant = singularMatrix.determinant();
     if (
         fabs(singularDeterminant.getReal()) > 0.001f ||
@@ -205,7 +194,6 @@ int main() {
     powerInput.setElement(0, 1, Complex(2, 0));
     powerInput.setElement(1, 0, Complex(3, 0));
     powerInput.setElement(1, 1, Complex(4, 0));
-
     Matrix squared = powerInput.power(2);
     if (!checkElement(squared, 0, 0, 7, 0))
         allTestsPassed = false;
@@ -219,17 +207,14 @@ int main() {
     cout << "\nTesting Division" << endl;
     Matrix divisionFirst(2, 2);
     Matrix divisionSecond(2, 2);
-
     divisionFirst.setElement(0, 0, Complex(2, 0));
     divisionFirst.setElement(0, 1, Complex(4, 0));
     divisionFirst.setElement(1, 0, Complex(6, 0));
     divisionFirst.setElement(1, 1, Complex(8, 0));
-
     divisionSecond.setElement(0, 0, Complex(2, 0));
     divisionSecond.setElement(0, 1, Complex(0, 0));
     divisionSecond.setElement(1, 0, Complex(0, 0));
     divisionSecond.setElement(1, 1, Complex(2, 0));
-
     Matrix quotient = divisionFirst.divide(divisionSecond);
     if (!checkElement(quotient, 0, 0, 1, 0))
         allTestsPassed = false;
@@ -250,7 +235,6 @@ int main() {
     catch (...) {
         cout << "Invalid dimensions rejected successfully" << endl;
     }
-
     try {
         Matrix invalidMatrix(101, 2);
         cout << "Expected: Exception for dimensions greater than 100" << endl;
@@ -271,7 +255,6 @@ int main() {
     catch (...) {
         cout << "Invalid element position rejected successfully" << endl;
     }
-
     try {
         matrix.setElement(0, 2, Complex(1, 0));
         cout << "Expected: Exception for invalid element position" << endl;
@@ -331,7 +314,9 @@ int main() {
         allTestsPassed = false;
     }
     catch (...) {
-        cout << "Determinant of non-square matrix rejected successfully" << endl;
+        cout 
+            << "Determinant of non-square matrix rejected successfully" 
+            << endl;
     }
 
     cout << "\nTesting Inverse of a Non-Square Matrix" << endl;
@@ -431,8 +416,10 @@ bool checkElement(
         Complex value = matrix.getElement(row, column);
 
         if (
-            fabs(value.getReal() - expectedReal) > 0.001f ||
-            fabs(value.getImaginary() - expectedImaginary) > 0.001f
+            round(value.getReal() * 10000) !=
+            round(expectedReal * 10000) ||
+            round(value.getImaginary() * 10000) !=
+            round(expectedImaginary * 10000)
         ) {
             cout << "Expected: " << expectedReal;
             if (expectedImaginary >= 0)
