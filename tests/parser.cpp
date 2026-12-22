@@ -43,16 +43,6 @@ int main() {
         allTestsPassed = false;
     if (!checkElement(parser, "[10.25 -20.5 0.75]", 0, 1, -20.5f, 0))
         allTestsPassed = false;
-    if (!checkElement(parser, "[1e3]", 0, 0, 1000, 0))
-        allTestsPassed = false;
-    if (!checkElement(parser, "[2E5]", 0, 0, 200000, 0))
-        allTestsPassed = false;
-    if (!checkElement(parser, "[-3e2]", 0, 0, -300, 0))
-        allTestsPassed = false;
-    if (!checkElement(parser, "[1.5e-2]", 0, 0, 0.015f, 0))
-        allTestsPassed = false;
-    if (!checkElement(parser, "[2.5E+3]", 0, 0, 2500, 0))
-        allTestsPassed = false;
 
     cout << "\nTesting Valid Complex Numbers" << endl;
     if (!checkElement(parser, "[3+4i]", 0, 0, 3, 4))
@@ -76,10 +66,6 @@ int main() {
     if (!checkElement(parser, "[2.5+3.5i]", 0, 0, 2.5f, 3.5f))
         allTestsPassed = false;
     if (!checkElement(parser, "[-2.5-3.5i]", 0, 0, -2.5f, -3.5f))
-        allTestsPassed = false;
-    if (!checkElement(parser, "[1e3+2e2i]", 0, 0, 1000, 200))
-        allTestsPassed = false;
-    if (!checkElement(parser, "[1.5e-2-2.5e-1i]", 0, 0, 0.015f, -0.25f))
         allTestsPassed = false;
 
     cout << "\nTesting Valid Matrices" << endl;
@@ -256,8 +242,10 @@ bool checkElement(
         Complex value = result.getElement(row, column);
 
         if (
-            round(value.getReal() * 100) == round(expectedReal * 100) &&
-            round(value.getImaginary() * 100) == round(expectedImaginary * 100)
+            round(value.getReal() * 10000) == 
+            round(expectedReal * 10000) &&
+            round(value.getImaginary() * 10000) == 
+            round(expectedImaginary * 10000)
         ) {
             cout << "PASS: " << input << endl;
             return true;

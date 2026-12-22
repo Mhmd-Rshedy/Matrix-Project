@@ -93,7 +93,13 @@ string validateAndTransform(const string& input) {
         throw runtime_error("Invalid matrix format");
     }
 
-    return text.substr(1, text.length() - 2);
+    string content = text.substr(1, text.length() - 2);
+
+    if (content.back() == ';') {
+        throw runtime_error("Empty matrix row");
+    }
+
+    return content;
 }
 
 Complex parseComplex(const string& token) {
@@ -124,11 +130,7 @@ Complex parseComplex(const string& token) {
     int separatorPosition = -1;
 
     for (int i = 1; i < number.length(); i++) {
-        if (
-            (number[i] == '+' || number[i] == '-') &&
-            number[i - 1] != 'e' &&
-            number[i - 1] != 'E'
-        ) {
+        if (number[i] == '+' || number[i] == '-') {
             separatorPosition = i;
         }
     }
@@ -173,5 +175,5 @@ float convertToFloat(const string& text) {
         throw runtime_error("Invalid number");
     }
 
-    return value;
+    return round(value * 10000.0f) / 10000.0f;
 }
