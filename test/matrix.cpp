@@ -128,7 +128,9 @@ int main() {
             allTestsPassed = false;
         }
         catch (...) {
-            cout << "Addition with different dimensions rejected successfully" << endl;
+            cout 
+                << "Addition with different dimensions rejected successfully" 
+                << endl;
         }
     }
 
@@ -166,7 +168,9 @@ int main() {
             allTestsPassed = false;
         }
         catch (...) {
-            cout << "Subtraction with different dimensions rejected successfully" << endl;
+            cout 
+                << "Subtraction with different dimensions rejected successfully" 
+                << endl;
         }
     }
 
@@ -210,12 +214,16 @@ int main() {
         Matrix second(2, 3);
         try {
             Matrix invalidResult = first.multiply(second);
-            cout << "Expected: Exception for invalid multiplication dimensions" << endl;
+            cout 
+                << "Expected: Exception for invalid multiplication dimensions" 
+                << endl;
             cout << "Actual: Multiplication completed" << endl;
             allTestsPassed = false;
         }
         catch (...) {
-            cout << "Invalid multiplication dimensions rejected successfully" << endl;
+            cout 
+                << "Invalid multiplication dimensions rejected successfully" 
+                << endl;
         }
     }
 
@@ -253,7 +261,9 @@ int main() {
             allTestsPassed = false;
         }
         catch (...) {
-            cout << "Division by non-square matrix rejected successfully" << endl;
+            cout 
+                << "Division by non-square matrix rejected successfully" 
+                << endl;
         }
     }
 
@@ -495,7 +505,12 @@ bool checkElement(
         }
     }
     catch (...) {
-        cout << "Expected: Valid element at (" << row << ", " << column << ")" << endl;
+        cout 
+            << "Expected: Valid element at (" 
+            << row 
+            << ", " 
+            << column << ")" 
+            << endl;
         cout << "Actual: Exception thrown" << endl;
         return false;
     }
@@ -511,8 +526,18 @@ bool checkDimensions(
         matrix.getRows() != expectedRows ||
         matrix.getColumns() != expectedColumns
     ) {
-        cout << "Expected dimensions: " << expectedRows << " x " << expectedColumns << endl;
-        cout << "Actual dimensions: " << matrix.getRows() << " x " << matrix.getColumns() << endl;
+        cout 
+            << "Expected dimensions: " 
+            << expectedRows 
+            << " x " 
+            << expectedColumns 
+            << endl;
+        cout 
+            << "Actual dimensions: " 
+            << matrix.getRows() 
+            << " x " 
+            << matrix.getColumns() 
+            << endl;
         return false;
     }
     return true;
