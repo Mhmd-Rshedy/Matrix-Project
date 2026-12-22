@@ -196,7 +196,9 @@ Complex Matrix::determinant() const {
             }
         }
 
-        if (temp[pivotRow][i].magnitudeSquared() < 0.000000000001f) {
+        int roundedMagnitude = 
+            round(sqrt(temp[pivotRow][i].magnitudeSquared()) * 10000.0f);
+        if (roundedMagnitude == 0) {
             return Complex(0.0f, 0.0f);
         }
 
@@ -261,7 +263,9 @@ Matrix Matrix::inverse() const {
             }
         }
 
-        if (left[pivotRow][i].magnitudeSquared() < 0.000000000001f) {
+        int roundedMagnitude = 
+            round(sqrt(left[pivotRow][i].magnitudeSquared()) * 10000.0f);
+        if (roundedMagnitude == 0) {
             throw runtime_error("Matrix has no inverse");
         }
 
