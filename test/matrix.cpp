@@ -210,8 +210,8 @@ int main() {
 
     cout << "\nTesting Multiplication with Invalid Dimensions" << endl;
     {
-        Matrix first(2, 2);
-        Matrix second(2, 3);
+        Matrix first(2, 7);
+        Matrix second(1, 3);
         try {
             Matrix invalidResult = first.multiply(second);
             cout 
