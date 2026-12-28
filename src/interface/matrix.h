@@ -35,6 +35,6 @@ public:
     // Mostafa Mohamed Sayed Shaaban 2400790
     Complex determinant() const;
 
-    // Nada Sherif Mahmoud 2400891
+    // Ahmed Mohamed Zaki Mohamed 2400185
     Matrix inverse() const;
 };
